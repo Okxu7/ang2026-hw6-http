@@ -1,0 +1,15 @@
+<p>posts works!</p>
+<h2>Список постів</h2>
+
+@if (posts$ | async; as posts) {
+  <ul>
+    @for (post of posts; track post.id) {
+      <li>
+        <h4>{{ post.id }}. {{ post.title }}</h4>
+        <p>{{ post.body }}</p>
+      </li>
+    }
+  </ul>
+} @else {
+  <p>Завантаження постів...</p>
+}

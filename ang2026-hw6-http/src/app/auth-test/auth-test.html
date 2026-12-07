@@ -1,0 +1,64 @@
+<p>auth-test works!</p>
+<!-- <h2>Перевірка інтерцептора (Задача 2)</h2>
+
+@if (response$ | async; as res) {
+  <p>
+    <strong>Authorization:</strong>
+    {{ res.headers['Authorization'] }}
+  </p>
+
+  <pre>{{ res.headers | json }}</pre>
+} @else {
+  <p>Завантаження відповіді...</p>
+} -->
+
+<h2>Порівняння запитів (Задача 2)</h2>
+
+<div class="comparison">
+  <!-- Ліва колонка: БЕЗ інтерцептора -->
+  <div class="card">
+    <h3>❌ БЕЗ інтерцептора (без токена)</h3>
+    @if (responseWithoutToken$ | async; as resNoToken) {
+      <p>
+        <strong>Authorization:</strong>        
+        {{ resNoToken.headers['Authorization'] || 'відсутній' }}
+      </p>
+ 
+<!--   (выведет весь JSON вместе с "args" и "headers"): -->
+<pre>{{ resNoToken | json }}</pre>
+   <hr>   
+<!--   (выводило только содержимое headers): -->
+<pre>{{ resNoToken.headers | json }}</pre>
+
+
+    } @else {
+      <p>Завантаження...</p>
+    }
+  </div>
+
+  <!-- Права колонка: З інтерцептором -->
+  <div class="card">
+    <h3>✅ З інтерцептором (з токеном)</h3>
+    @if (responseWithToken$ | async; as resWithToken) {
+      <p>
+        <strong>Authorization:</strong>
+        {{ resWithToken.headers['Authorization'] }}
+      </p>
+      <pre>{{ resWithToken.headers | json }}</pre>
+    } @else {
+      <p>Завантаження...</p>
+    }
+  </div>
+</div>
+
+<div class="explanation">
+  <h4>Що змінилося?</h4>
+  <p>
+    Обидва запити відправлені на одну й ту саму адресу
+    <code>https://httpbin.org/anything</code> без ручного додавання заголовків.
+    У першому блоці запит пішов напряму (<code>HttpBackend</code>), тому поле
+    <code>Authorization</code> відсутнє. У другому блоці запит пройшов через
+    <code>authInterceptor</code>, який клонував запит і автоматично додав у
+    <code>headers</code> рядок <code>"Authorization": "Bearer demo-token"</code>.
+  </p>
+</div>
