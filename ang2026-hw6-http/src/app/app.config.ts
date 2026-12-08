@@ -5,6 +5,8 @@ import { provideHttpClient } from '@angular/common/http';
 
 import {   withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './interceptors/auth-interceptor'; // перевірте точну назву вашого файлу!
+import {errorInterceptor  } from './interceptors/error-interceptor';
+
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -15,9 +17,8 @@ export const appConfig: ApplicationConfig = {
     // Додайте provideHttpClient() у масив providers, щоб Angular міг видавати HttpClient через inject()
     // provideHttpClient(),
 
-
-    provideHttpClient(
-      withInterceptors([authInterceptor])
+provideHttpClient(
+      withInterceptors([authInterceptor, errorInterceptor])
     ),  
   ]
 };

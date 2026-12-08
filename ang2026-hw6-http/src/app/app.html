@@ -1,2 +1,27 @@
 <app-posts />
 <app-auth-test />
+
+<!-- Глобальний Toast завжди доступний у застосунку -->
+<app-toast />
+
+<!-- Тестові кнопки для перевірки Задачі 3 -->
+<section style="margin-bottom: 24px;">
+  <h2>Тест обробки помилок (Задача 3)</h2>
+ <button type="button" (click)="triggerError(400)">Помилка 400</button>
+<button type="button" (click)="triggerError(401)">Помилка 401</button>
+<button type="button" (click)="triggerError(403)">Помилка 403</button>
+
+<button type="button" (click)="triggerError(404)">Помилка 404</button>
+<button type="button" (click)="triggerError(408)">408 Timeout</button>
+<button type="button" (click)="triggerError(409)">409 Conflict</button>
+<button type="button" (click)="triggerError(418)">Інша 4xx (418)</button>
+<button type="button" (click)="triggerError(422)">422 Unprocessable</button>
+<button type="button" (click)="triggerError(429)">429 Too Many Requests</button>
+<hr>
+<button type="button" (click)="triggerError(500)">Помилка 500</button>
+<button type="button" (click)="triggerError(502)">502 Bad Gateway</button>
+<button type="button" (click)="triggerError(503)">503 Service Unavailable</button>
+<button type="button" (click)="triggerError(504)">504 Gateway Timeout</button>
+</section>
+
+ 
